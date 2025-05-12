@@ -18,3 +18,10 @@ Binary classification: 1 = dividend cut in next 12 months, 0 = no cut
 
 - At each quarter-end (T), label 1 if a cut occurred between T and T+12M
 - Freeze all input data as of T (no leakage!)
+
+## Train/Val/Test Approach
+
+- Walk-forward validation (train on Q1–Qn, test on Qn+1)
+- Optionally train multiple models on different windows (e.g. 2008–18 vs. 2010–20)
+- Compare model outputs across time for consistency and robustness
+- Final model = trained on full history after robustness proven
