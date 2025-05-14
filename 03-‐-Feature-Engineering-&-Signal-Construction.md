@@ -1,55 +1,80 @@
-# Features to Include
+# 📊 Feature Set – Dividend Stock Selection Model
 
-## Fundamental Features
-
-- Dividend yield (TTM), 5Y average yield
-- Payout ratio (EPS/FCF based)
-- Dividend CAGR (3Y/5Y), increase streak (5–10Y)
-- Net Debt / EBITDA, EBIT / Interest
-- EPS & FCF growth (1Y, 3Y)
-
-## Price-Based Features
-
-- 6M and 12M total return (absolute)
-- 6M and 12M relative return vs sector
-- Volatility (3–6M), max drawdown (1Y)
-- Moving averages (e.g., 50/200-day SMA)
-
-## Macro Features (Optional)
-
-- Interest rates (10Y gov yield)
-- GDP YoY growth (lagged)
-- Recession indicator / global PMI
-
-## Sector Encoding
-
-- One-hot encoded (e.g., Utilities, Energy, Tech)
-- Enables model to understand payout expectations
-
-## Valuation Anchors
-
-- Dividend yield relative to 5Y median
-- P/E, P/FCF sanity filters
-
-## Advanced (Optional)
-
-- Analyst forecast deltas
-- ETF crowding / ownership concentration
+This guide defines the **strict and final set of features** used in the dividend safety and value scoring model. Features are chosen for robustness, clarity, and refreshability.
 
 ---
 
-# Feature Lookbacks & Update Frequency
+## 🧮 Fundamental Features
 
-| Feature                     | Lookback    | Refresh   | Notes                        |
-| --------------------------- | ----------- | --------- | ---------------------------- |
-| 6M return                   | 6 months    | Weekly    | Captures short-term momentum |
-| 12M return                  | 12 months   | Weekly    | Captures trend strength      |
-| Max drawdown                | 12 months   | Monthly   | Flags major price collapses  |
-| Volatility (std dev)        | 3–6 months  | Monthly   | Risk metric                  |
-| Dividend CAGR               | 3–5 years   | Quarterly | Growth consistency           |
-| EPS/FCF growth              | 3 years     | Quarterly | Profit stability             |
-| Debt metrics                | 3 years     | Quarterly | Leverage trend               |
-| Yield vs 5Y avg             | 5 years     | Weekly    | Valuation crowding signal    |
-| Sector-relative return      | 6–12 months | Monthly   | Contextualizes performance   |
-| Macro (e.g. interest rates) | N/A         | Quarterly | Country-matched, lagged      |
+These metrics describe the financial health and dividend sustainability of a stock.
+
+| Feature                   | Lookback | Refresh    | Description                          |
+|---------------------------|----------|------------|--------------------------------------|
+| **Dividend Yield (TTM)**  | 12M      | Quarterly  | Primary income metric                |
+| **Dividend CAGR (5Y)**    | 5Y       | Quarterly  | Consistency of dividend growth       |
+| **Payout Ratio (EPS)**    | 1Y       | Quarterly  | Dividend sustainability              |
+| **Net Debt / EBITDA**     | 3Y       | Quarterly  | Leverage and debt risk               |
+| **EBIT / Interest**       | 3Y       | Quarterly  | Solvency under stress                |
+| **EPS Growth (3Y CAGR)**  | 3Y       | Quarterly  | Profit expansion indicator           |
+| **FCF Growth (3Y CAGR)**  | 3Y       | Quarterly  | Cash flow health                     |
+
+---
+
+## 📈 Price-Based Features
+
+Market-derived signals capturing performance and volatility.
+
+| Feature                      | Lookback | Refresh | Description                          |
+|------------------------------|----------|---------|--------------------------------------|
+| **6M Total Return**          | 6M       | Weekly  | Measures recent momentum             |
+| **12M Total Return**         | 12M      | Weekly  | Longer-term trend strength           |
+| **Max Drawdown**             | 12M      | Monthly | Measures price collapse risk         |
+| **Volatility (std, 3M)**     | 3M       | Monthly | Near-term risk proxy                 |
+| **50 / 200-day SMA Delta**   | 200D     | Weekly  | Technical trend confirmation         |
+
+---
+
+## 🧭 Valuation Anchors
+
+Helps flag value opportunities and overvaluation.
+
+| Feature                            | Lookback | Refresh | Description                          |
+|------------------------------------|----------|---------|--------------------------------------|
+| **Dividend Yield vs 5Y Median**    | 5Y       | Weekly  | Relative valuation signal            |
+| **Price-to-Earnings (P/E)**        | TTM      | Weekly  | Profit-based valuation anchor        |
+| **Price-to-Free-Cash-Flow (P/FCF)**| TTM      | Weekly  | Cash-based valuation anchor          |
+
+---
+
+## 🧠 Sector Encoding
+
+Categorical feature for modeling sector-specific payout norms.
+
+| Feature                   | Type         | Description                          |
+|---------------------------|--------------|--------------------------------------|
+| **Sector (One-Hot)**      | Categorical  | Encodes typical dividend behavior    |
+
+---
+
+## ❌ Excluded Features (Not Used)
+
+These were evaluated but excluded due to sparsity, noise, or redundancy:
+
+- Dividend Increase Streak
+- Sector-relative Return
+- Macro (GDP, PMI, Recession)
+- Analyst Forecast Deltas
+- ETF Crowding or Ownership
+
+---
+
+## ⏱️ Summary of Update Frequencies
+
+| Frequency   | Features                                             |
+|-------------|------------------------------------------------------|
+| **Weekly**  | 6M/12M Returns, Yield vs 5Y, SMA Delta, Valuation    |
+| **Monthly** | Max Drawdown, Volatility                            |
+| **Quarterly**| Fundamentals: EPS/FCF Growth, Debt, Payout Ratio   |
+
+---
 
