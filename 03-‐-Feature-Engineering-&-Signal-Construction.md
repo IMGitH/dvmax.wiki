@@ -58,13 +58,31 @@ Categorical feature for modeling sector-specific payout norms.
 
 ---
 
+## 🌍 Macroeconomic Features (World Bank)
+
+Country-level macro signals aligned with dividend policy risk and stability.
+
+| Feature                             | Refresh    | Description                                                                 | Source Indicator         |
+|-------------------------------------|------------|-----------------------------------------------------------------------------|--------------------------|
+| **GDP (USD)**                       | Annual     | Total economic output; shrinking GDP signals broader earnings pressure     | `NY.GDP.MKTP.CD`         |
+| **Inflation (%)**                  | Annual     | High inflation erodes real returns and tightens payout flexibility         | `FP.CPI.TOTL.ZG`         |
+| **Unemployment (%)**               | Annual     | High unemployment indicates economic distress and payout suspension risk   | `SL.UEM.TOTL.ZS`         |
+| **Exports (% GDP)**                | Annual     | External demand driver; export-heavy economies may buffer dividend shocks  | `NE.EXP.GNFS.ZS`         |
+| **Private Consumption (% GDP)**    | Annual     | Local demand indicator; weak consumption implies margin pressure           | `NE.CON.PRVT.ZS`         |
+
+> All macro features are fetched via the World Bank API and lag one year behind real time due to reporting cycles. Data is forward-filled for most recent years.
+
+---
+
 ## ⏱️ Summary of Update Frequencies
 
-| Frequency   | Features                                             |
-|-------------|------------------------------------------------------|
-| **Weekly**  | 6M/12M Returns, Yield vs 5Y, SMA Delta, Valuation    |
-| **Monthly** | Max Drawdown, Volatility                            |
-| **Quarterly**| Fundamentals: EPS/FCF Growth, Debt, Payout Ratio   |
+| Frequency   | Features                                                                 |
+|-------------|--------------------------------------------------------------------------|
+| **Weekly**  | 6M/12M Returns, Yield vs 5Y, SMA Delta, Valuation                        |
+| **Monthly** | Max Drawdown, Volatility                                                |
+| **Quarterly**| Fundamentals: EPS/FCF Growth, Debt, Payout Ratio                       |
+| **Annual**  | Macroeconomic signals: GDP, Inflation, Unemployment, Exports, Consumption |
+
 
 ---
 
@@ -96,3 +114,23 @@ Categorical feature for modeling sector-specific payout norms.
 | has_dividend_yield           | 1           | Dividend yield is available |
 | has_dividend_cagr_3y         | 1           | Dividend CAGR (3Y) is available |
 | has_dividend_cagr_5y         | 1           | Dividend CAGR (5Y) is available |
+
+---
+
+## 🌍 Example Breakdown: United States – Macroeconomic Context (2019–2023)
+
+| Year | GDP (USD)      | Inflation (%) | Unemployment (%) | Exports (% GDP) | Private Consumption (% GDP) |
+|------|----------------|----------------|-------------------|------------------|------------------------------|
+| 2019 | 21.54T         | 1.81%          | 3.67%             | 11.79%           | 67.03%                       |
+| 2020 | 21.35T         | 1.23%          | 8.06%             | 10.07%           | 66.62%                       |
+| 2021 | 23.68T         | 4.70%          | 5.35%             | 10.79%           | 68.05%                       |
+| 2022 | 26.01T         | 8.00%          | 3.65%             | 11.60%           | 68.02%                       |
+| 2023 | 27.72T         | 4.12%          | 3.64%             | 11.01%           | 67.90%                       |
+
+> Interpretation:
+>
+> - 2020 shows a clear macro shock: spike in unemployment, dip in GDP, and exports.
+> - 2022 reflects peak inflation post-COVID stimulus, a key stress test for dividend-paying firms.
+> - Steady consumption near 67–68% underscores resilience in domestic demand — vital for consumer-sector dividend stocks.
+
+
