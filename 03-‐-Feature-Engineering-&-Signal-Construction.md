@@ -70,7 +70,14 @@ Country-level macro signals aligned with dividend policy risk and stability.
 | **Exports (% GDP)**                | Annual     | External demand driver; export-heavy economies may buffer dividend shocks  | `NE.EXP.GNFS.ZS`         |
 | **Private Consumption (% GDP)**    | Annual     | Local demand indicator; weak consumption implies margin pressure           | `NE.CON.PRVT.ZS`         |
 
-> All macro features are fetched via the World Bank API and lag one year behind real time due to reporting cycles. Data is forward-filled for most recent years.
+> All macro features are fetched via the World Bank API and reflect official national statistics.
+>
+> ⚠️ **Reporting Lag:** Most macro indicators are updated only after full-year reporting. As a result:
+> - The latest fully available data is typically from `current - 1` (e.g., 2023 data becomes available in late 2024).
+> - **GDP**, **Exports (% GDP)**, and **Private Consumption (% GDP)** often appear as `NaN` for the most recent year due to this lag.
+> - **Inflation** and **Unemployment** are updated more frequently and are generally complete up to the prior year.
+>
+> For ML pipelines, these `NaN`s can be forward-filled, masked, or excluded based on your model’s design.
 
 ---
 
